@@ -60,7 +60,7 @@ module.exports = {
 
             let watchingUsers = database.prepare("SELECT userId FROM users WHERE guildId = ?").all(interaction.guild.id)
 
-            console.log(watchingUsers)
+            // console.log(watchingUsers)
             
 
             let userIds = watchingUsers.map(u => u.userId)
