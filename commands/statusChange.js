@@ -94,6 +94,7 @@ module.exports = {
 		// Process delayed sends
 		for (let i = delayedSends.length - 1; i >= 0; i--) {
 			let ds = delayedSends[i]
+			if (typeof ds == 'undefined') return
 			ds.secondsRemaining--
 
 			if (ds.secondsRemaining <= 0) {

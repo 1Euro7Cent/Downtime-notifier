@@ -58,8 +58,9 @@ module.exports = {
         if (interaction.guild != null) {
 
 
-            let watchingUsers = database.prepare("SELECT userId FROM users WHERE guildId = ? AND userId = ?").all(interaction.guild.id, interaction.user.id)
+            let watchingUsers = database.prepare("SELECT userId FROM users WHERE guildId = ?").all(interaction.guild.id)
 
+            console.log(watchingUsers)
             
 
             let userIds = watchingUsers.map(u => u.userId)
